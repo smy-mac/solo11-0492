@@ -27,6 +27,15 @@ class Snapshot:
     transfers: dict = field(default_factory=dict)
     isolation: dict[str, Isolation] = field(default_factory=dict)
     sections: dict[str, SectionStatus] = field(default_factory=dict)
+    # Optional duty-handover layer (see shift.py):
+    # duty maps a live responsibility key (crew:/handback:/vehicle:) to the
+    # officer currently answerable for that field scope.
+    duty: dict[str, str] = field(default_factory=dict)
+    # permit_duty records the officer registered when a duty-enabled permit
+    # was granted; it is the fallback owner for items created afterwards.
+    permit_duty: dict[str, str] = field(default_factory=dict)
+    # HandoverProposal records keyed by proposal id.
+    proposals: dict = field(default_factory=dict)
 
 
 @dataclass(frozen=True)
